@@ -1,0 +1,154 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "55d2f2778ad95b8f9495",
+  "position": {
+    "x": 164,
+    "y": 220,
+    "z": 3200,
+    "width": 496,
+    "height": 218,
+    "tabOrder": 3200
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regles"
+                    }
+                  },
+                  "Property": "scenario"
+                }
+              },
+              "queryRef": "Regles.scenario",
+              "nativeQueryRef": "scenario",
+              "displayName": "Scénario"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Déclenchements"
+                }
+              },
+              "queryRef": "_Mesures.Déclenchements",
+              "nativeQueryRef": "Déclenchements",
+              "displayName": "Alertes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Fraudes par règle"
+                }
+              },
+              "queryRef": "_Mesures.Fraudes par règle",
+              "nativeQueryRef": "Fraudes par règle",
+              "displayName": "Fraudes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "% fraude de la règle"
+                }
+              },
+              "queryRef": "_Mesures.% fraude de la règle",
+              "nativeQueryRef": "% fraude de la règle",
+              "displayName": "% fraude"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Faux positifs de la règle"
+                }
+              },
+              "queryRef": "_Mesures.Faux positifs de la règle",
+              "nativeQueryRef": "Faux positifs de la règle",
+              "displayName": "% faux positifs"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Mesures"
+                  }
+                },
+                "Property": "Déclenchements"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scénarios AML et efficacité réelle'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

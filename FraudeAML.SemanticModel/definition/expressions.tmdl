@@ -1,0 +1,5 @@
+expression DossierDonnees = "C:\Users\pc\Documents\FraudeAML\donnees\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 51821a00-302b-5a92-9cee-3514f4e427a2
+
+	annotation PBI_ResultType = Text
+

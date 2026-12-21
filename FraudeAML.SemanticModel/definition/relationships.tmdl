@@ -1,0 +1,16 @@
+relationship 790a8204-06e8-56a3-8c00-644f187dd5a1
+	fromColumn: Transactions.etat
+	toColumn: Etats.etat
+
+relationship 5e47fac5-4218-5a29-902d-69b38e0f5689
+	fromColumn: Transactions.date_transaction
+	toColumn: Calendrier.Date
+
+relationship c8300f76-8aae-57e0-8758-5af67cc5d824
+	fromColumn: Declenchements.id_transaction
+	toColumn: Transactions.id_transaction
+
+relationship cddf3832-fb92-5ee3-a9e1-fd2d85beb82b
+	fromColumn: Declenchements.id_regle
+	toColumn: Regles.id_regle
+

@@ -1,0 +1,186 @@
+table Transactions
+	lineageTag: ce457d4c-2904-5a7e-bad6-e2c4ab41c788
+
+	column id_transaction
+		dataType: string
+		isKey
+		lineageTag: 5f801c31-60d7-5a5d-a1ec-677ce702f8e4
+		summarizeBy: none
+		sourceColumn: id_transaction
+
+		annotation SummarizationSetBy = User
+
+	column id_client
+		dataType: string
+		lineageTag: 97051028-13e3-59cf-96ac-eb26ed3e1faa
+		summarizeBy: none
+		sourceColumn: id_client
+
+		annotation SummarizationSetBy = User
+
+	column genre
+		dataType: string
+		lineageTag: e0a3efac-944c-5b9b-83ee-01432fdea38c
+		summarizeBy: none
+		sourceColumn: genre
+
+		annotation SummarizationSetBy = User
+
+	column age
+		dataType: int64
+		formatString: 0
+		lineageTag: 7eec6bf0-29be-5f1d-8740-3286ce31139c
+		summarizeBy: none
+		sourceColumn: age
+
+		annotation SummarizationSetBy = User
+
+	column tranche_age
+		dataType: string
+		lineageTag: 1445c7c3-9dd8-590e-8707-5b21879b0a4f
+		summarizeBy: none
+		sourceColumn: tranche_age
+
+		annotation SummarizationSetBy = User
+
+	column etat
+		dataType: string
+		isHidden
+		lineageTag: 72f264a4-bb0e-5c69-b443-fd7670da6119
+		summarizeBy: none
+		sourceColumn: etat
+
+		annotation SummarizationSetBy = User
+
+	column type_compte
+		dataType: string
+		lineageTag: cec7f998-24bf-5feb-914a-6584d9f0da5b
+		summarizeBy: none
+		sourceColumn: type_compte
+
+		annotation SummarizationSetBy = User
+
+	column date_transaction
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 38477e64-6d6c-5650-b19d-a6744fa4e396
+		summarizeBy: none
+		sourceColumn: date_transaction
+
+		annotation SummarizationSetBy = User
+
+	column heure
+		dataType: int64
+		formatString: 0
+		lineageTag: d549dcd6-1d0b-5888-88b6-0e8d2f4c6060
+		summarizeBy: none
+		sourceColumn: heure
+
+		annotation SummarizationSetBy = User
+
+	column montant
+		dataType: double
+		formatString: #,0 ₹
+		lineageTag: c18c3af4-318c-53be-be86-0bc551338cb3
+		summarizeBy: none
+		sourceColumn: montant
+
+		annotation SummarizationSetBy = User
+
+	column solde
+		dataType: double
+		formatString: #,0 ₹
+		lineageTag: 4705fccf-a337-51a4-a7e9-fb7dda2defff
+		summarizeBy: none
+		sourceColumn: solde
+
+		annotation SummarizationSetBy = User
+
+	column type_transaction
+		dataType: string
+		lineageTag: 34ab936a-7b23-5f07-b2b0-c06eac44802b
+		summarizeBy: none
+		sourceColumn: type_transaction
+
+		annotation SummarizationSetBy = User
+
+	column canal
+		dataType: string
+		lineageTag: 11a61aa6-b3fb-56c6-ab0b-c9e34820e382
+		summarizeBy: none
+		sourceColumn: canal
+
+		annotation SummarizationSetBy = User
+
+	column est_fraude
+		dataType: int64
+		formatString: 0
+		lineageTag: ad2e06c3-b31d-5995-9ec4-33e8f2a44c1e
+		summarizeBy: none
+		sourceColumn: est_fraude
+
+		annotation SummarizationSetBy = User
+
+	column est_signalee
+		dataType: int64
+		formatString: 0
+		lineageTag: 01ad06f4-14f2-5977-b06c-2844d584186e
+		summarizeBy: none
+		sourceColumn: est_signalee
+
+		annotation SummarizationSetBy = User
+
+	column score
+		dataType: int64
+		formatString: 0
+		lineageTag: d5833a77-e042-50a5-a993-82962eb894d6
+		summarizeBy: none
+		sourceColumn: score
+
+		annotation SummarizationSetBy = User
+
+	column niveau_risque
+		dataType: string
+		lineageTag: 7fdd265e-6f18-57b8-aa9b-8d67ef7a1632
+		summarizeBy: none
+		sourceColumn: niveau_risque
+		sortByColumn: ordre_risque
+
+		annotation SummarizationSetBy = User
+
+	column scenario_principal
+		dataType: string
+		lineageTag: feebfe3d-c9c6-534e-885b-96defb8e0a09
+		summarizeBy: none
+		sourceColumn: scenario_principal
+
+		annotation SummarizationSetBy = User
+
+	column ordre_risque
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: f9dc54b9-4e07-59fb-a3e1-9518a2c60fdf
+		summarizeBy: none
+		sourceColumn: ordre_risque
+
+		annotation SummarizationSetBy = User
+
+	column resultat = IF(Transactions[est_fraude] = 1, "Fraude", "Légitime")
+		dataType: string
+		lineageTag: 4beeb153-d140-5530-9ddb-e7de0c845499
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition Transactions = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DossierDonnees & "transactions.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Types = Table.TransformColumnTypes(Entetes, {{"id_transaction", type text}, {"id_client", type text}, {"genre", type text}, {"age", Int64.Type}, {"tranche_age", type text}, {"etat", type text}, {"type_compte", type text}, {"date_transaction", type date}, {"heure", Int64.Type}, {"montant", type number}, {"solde", type number}, {"type_transaction", type text}, {"canal", type text}, {"est_fraude", Int64.Type}, {"est_signalee", Int64.Type}, {"score", Int64.Type}, {"niveau_risque", type text}, {"scenario_principal", type text}}, "en-US"),
+			    Ordre = Table.AddColumn(Types, "ordre_risque", each if [niveau_risque] = "Élevé" then 1 else if [niveau_risque] = "Moyen" then 2 else if [niveau_risque] = "Faible" then 3 else 4, Int64.Type)
+			in
+			    Ordre
+

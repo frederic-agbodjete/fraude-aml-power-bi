@@ -1,0 +1,19 @@
+table Calendrier
+	dataCategory: Time
+	lineageTag: 5a229cd7-b157-5492-a46d-375067d4d46d
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 490d7acb-8653-54eb-810b-eaae785d78a8
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	partition Calendrier = calculated
+		mode: import
+		source =
+			CALENDAR(DATE(2025, 1, 1), DATE(2025, 1, 31))
+

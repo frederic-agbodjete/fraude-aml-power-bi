@@ -1,0 +1,330 @@
+{
+ "mesures": {
+  "Transactions totales": 200000.0,
+  "Fraudes": 10088.0,
+  "Taux de fraude": 0.05044,
+  "Montant total": 9907603110.84,
+  "Montant fraudé": 497115709.84000003,
+  "Montant moyen": 49538.0155542,
+  "Solde moyen": 52437.988783550005,
+  "Alertes totales": 5956.0,
+  "Montant signalé (M ₹)": 431.12836671,
+  "Alertes risque élevé": 519.0,
+  "Alertes risque moyen": 4118.0,
+  "Alertes risque faible": 1319.0,
+  "Taux de fraude des alertes": 0.05087306917394224,
+  "Taux de faux positifs": 0.9491269308260577,
+  "Part de fraude couverte": 0.030035685963521016,
+  "Taux d'alerte": 0.02978,
+  "Clients": 200000.0,
+  "Clients signalés": 5956.0,
+  "Clients à haut risque": 519.0,
+  "Âge moyen": 44.01511
+ },
+ "groupes": [
+  {
+   "colonne": "Transactions[genre]",
+   "mesure": "Fraudes",
+   "valeurs": {
+    "Femme": 5007.0,
+    "Homme": 5081.0
+   }
+  },
+  {
+   "colonne": "Transactions[type_compte]",
+   "mesure": "Fraudes",
+   "valeurs": {
+    "Courant": 3303.0,
+    "Entreprise": 3436.0,
+    "Épargne": 3349.0
+   }
+  },
+  {
+   "colonne": "Transactions[canal]",
+   "mesure": "Fraudes",
+   "valeurs": {
+    "DAB": 2518.0,
+    "Mobile": 2493.0,
+    "Ordinateur": 2544.0,
+    "TPE": 2533.0
+   }
+  },
+  {
+   "colonne": "Transactions[canal]",
+   "mesure": "Taux de fraude",
+   "valeurs": {
+    "DAB": 0.05030466486864449,
+    "Mobile": 0.04989792242103999,
+    "Ordinateur": 0.05101058710298364,
+    "TPE": 0.05054778391969827
+   }
+  },
+  {
+   "colonne": "Transactions[canal]",
+   "mesure": "Montant total",
+   "valeurs": {
+    "DAB": 2479793998.48,
+    "Mobile": 2471378925.31,
+    "Ordinateur": 2476328229.96,
+    "TPE": 2480101957.09
+   }
+  },
+  {
+   "colonne": "Etats[etat]",
+   "mesure": "Fraudes",
+   "valeurs": {
+    "Andaman and Nicobar Islands": 277.0,
+    "Andhra Pradesh": 278.0,
+    "Arunachal Pradesh": 288.0,
+    "Assam": 290.0,
+    "Bihar": 273.0,
+    "Chandigarh": 288.0,
+    "Chhattisgarh": 286.0,
+    "Dadra and Nagar Haveli and Daman and Diu": 305.0,
+    "Delhi": 303.0,
+    "Goa": 289.0,
+    "Gujarat": 278.0,
+    "Haryana": 273.0,
+    "Himachal Pradesh": 290.0,
+    "Jharkhand": 301.0,
+    "Karnataka": 303.0,
+    "Kerala": 269.0,
+    "Lakshadweep": 332.0,
+    "Madhya Pradesh": 315.0,
+    "Maharashtra": 294.0,
+    "Manipur": 297.0,
+    "Meghalaya": 302.0,
+    "Mizoram": 312.0,
+    "Nagaland": 312.0,
+    "Odisha": 296.0,
+    "Puducherry": 302.0,
+    "Punjab": 279.0,
+    "Rajasthan": 268.0,
+    "Sikkim": 312.0,
+    "Tamil Nadu": 328.0,
+    "Telangana": 315.0,
+    "Tripura": 308.0,
+    "Uttar Pradesh": 295.0,
+    "Uttarakhand": 319.0,
+    "West Bengal": 311.0
+   }
+  },
+  {
+   "colonne": "Etats[etat]",
+   "mesure": "Montant top 10 États",
+   "valeurs": {
+    "Nagaland": 301046813.28,
+    "Uttar Pradesh": 300460491.02,
+    "Meghalaya": 300343051.38,
+    "Uttarakhand": 298142702.35,
+    "Kerala": 296912674.82,
+    "Telangana": 296591357.25,
+    "Lakshadweep": 295216931.33,
+    "Himachal Pradesh": 294609520.55,
+    "Arunachal Pradesh": 293913934.76,
+    "Haryana": 293638022.14
+   }
+  },
+  {
+   "colonne": "Etats[etat]",
+   "mesure": "Alertes totales",
+   "valeurs": {
+    "Andaman and Nicobar Islands": 168.0,
+    "Andhra Pradesh": 172.0,
+    "Arunachal Pradesh": 149.0,
+    "Assam": 149.0,
+    "Bihar": 190.0,
+    "Chandigarh": 178.0,
+    "Chhattisgarh": 166.0,
+    "Dadra and Nagar Haveli and Daman and Diu": 174.0,
+    "Delhi": 178.0,
+    "Goa": 173.0,
+    "Gujarat": 188.0,
+    "Haryana": 162.0,
+    "Himachal Pradesh": 179.0,
+    "Jharkhand": 174.0,
+    "Karnataka": 165.0,
+    "Kerala": 178.0,
+    "Lakshadweep": 156.0,
+    "Madhya Pradesh": 185.0,
+    "Maharashtra": 178.0,
+    "Manipur": 155.0,
+    "Meghalaya": 186.0,
+    "Mizoram": 184.0,
+    "Nagaland": 200.0,
+    "Odisha": 165.0,
+    "Puducherry": 167.0,
+    "Punjab": 205.0,
+    "Rajasthan": 159.0,
+    "Sikkim": 182.0,
+    "Tamil Nadu": 189.0,
+    "Telangana": 165.0,
+    "Tripura": 166.0,
+    "Uttar Pradesh": 192.0,
+    "Uttarakhand": 187.0,
+    "West Bengal": 192.0
+   }
+  },
+  {
+   "colonne": "Calendrier[Date]",
+   "mesure": "Alertes totales",
+   "valeurs": {
+    "2025-01-01": 217.0,
+    "2025-01-02": 181.0,
+    "2025-01-03": 204.0,
+    "2025-01-04": 195.0,
+    "2025-01-05": 191.0,
+    "2025-01-06": 192.0,
+    "2025-01-07": 194.0,
+    "2025-01-08": 202.0,
+    "2025-01-09": 231.0,
+    "2025-01-10": 194.0,
+    "2025-01-11": 199.0,
+    "2025-01-12": 205.0,
+    "2025-01-13": 187.0,
+    "2025-01-14": 195.0,
+    "2025-01-15": 194.0,
+    "2025-01-16": 205.0,
+    "2025-01-17": 171.0,
+    "2025-01-18": 196.0,
+    "2025-01-19": 195.0,
+    "2025-01-20": 201.0,
+    "2025-01-21": 209.0,
+    "2025-01-22": 195.0,
+    "2025-01-23": 198.0,
+    "2025-01-24": 221.0,
+    "2025-01-25": 211.0,
+    "2025-01-26": 201.0,
+    "2025-01-27": 197.0,
+    "2025-01-28": 190.0,
+    "2025-01-29": 188.0,
+    "2025-01-30": 197.0,
+    "2025-01-31": 0.0
+   }
+  },
+  {
+   "colonne": "Calendrier[Date]",
+   "mesure": "Transactions totales",
+   "valeurs": {
+    "2025-01-01": 6656.0,
+    "2025-01-02": 6778.0,
+    "2025-01-03": 6751.0,
+    "2025-01-04": 6670.0,
+    "2025-01-05": 6630.0,
+    "2025-01-06": 6629.0,
+    "2025-01-07": 6640.0,
+    "2025-01-08": 6527.0,
+    "2025-01-09": 6715.0,
+    "2025-01-10": 6537.0,
+    "2025-01-11": 6751.0,
+    "2025-01-12": 6690.0,
+    "2025-01-13": 6603.0,
+    "2025-01-14": 6663.0,
+    "2025-01-15": 6519.0,
+    "2025-01-16": 6537.0,
+    "2025-01-17": 6609.0,
+    "2025-01-18": 6745.0,
+    "2025-01-19": 6741.0,
+    "2025-01-20": 6802.0,
+    "2025-01-21": 6530.0,
+    "2025-01-22": 6784.0,
+    "2025-01-23": 6726.0,
+    "2025-01-24": 6594.0,
+    "2025-01-25": 6718.0,
+    "2025-01-26": 6650.0,
+    "2025-01-27": 6523.0,
+    "2025-01-28": 6602.0,
+    "2025-01-29": 6854.0,
+    "2025-01-30": 6825.0,
+    "2025-01-31": 1.0
+   }
+  },
+  {
+   "colonne": "Transactions[type_transaction]",
+   "mesure": "Alertes totales",
+   "valeurs": {
+    "Crédit": 1421.0,
+    "Débit": 1023.0,
+    "Paiement de facture": 1056.0,
+    "Retrait": 1433.0,
+    "Virement": 1023.0
+   }
+  },
+  {
+   "colonne": "Transactions[type_compte]",
+   "mesure": "Alertes totales",
+   "valeurs": {
+    "Courant": 1985.0,
+    "Entreprise": 1998.0,
+    "Épargne": 1973.0
+   }
+  },
+  {
+   "colonne": "Transactions[heure]",
+   "mesure": "Alertes totales",
+   "valeurs": {
+    "0": 493.0,
+    "1": 510.0,
+    "2": 530.0,
+    "3": 457.0,
+    "4": 481.0,
+    "5": 201.0,
+    "6": 191.0,
+    "7": 197.0,
+    "8": 169.0,
+    "9": 175.0,
+    "10": 189.0,
+    "11": 188.0,
+    "12": 201.0,
+    "13": 167.0,
+    "14": 157.0,
+    "15": 197.0,
+    "16": 176.0,
+    "17": 186.0,
+    "18": 171.0,
+    "19": 182.0,
+    "20": 207.0,
+    "21": 163.0,
+    "22": 177.0,
+    "23": 191.0
+   }
+  },
+  {
+   "colonne": "Transactions[tranche_age]",
+   "mesure": "Clients",
+   "valeurs": {
+    "18-24 ans": 26217.0,
+    "25-34 ans": 37865.0,
+    "35-44 ans": 37960.0,
+    "45-54 ans": 37510.0,
+    "55-64 ans": 37770.0,
+    "65-70 ans": 22678.0
+   }
+  },
+  {
+   "colonne": "Regles[scenario]",
+   "mesure": "Déclenchements",
+   "valeurs": {
+    "Montant sans rapport avec le solde": 416,
+    "Compte vidé": 1072,
+    "Juste sous le seuil": 791,
+    "Achat de crypto-actifs": 1181,
+    "Gros montant de nuit": 1599,
+    "Coordonnées partagées": 987
+   }
+  },
+  {
+   "colonne": "Regles[scenario]",
+   "mesure": "% fraude de la règle",
+   "valeurs": {
+    "Montant sans rapport avec le solde": 0.04326923076923077,
+    "Compte vidé": 0.049440298507462684,
+    "Juste sous le seuil": 0.05056890012642225,
+    "Achat de crypto-actifs": 0.05334462320067739,
+    "Gros montant de nuit": 0.05190744215134459,
+    "Coordonnées partagées": 0.0547112462006079
+   }
+  }
+ ],
+ "p_valeur_hasard": 0.44515
+}

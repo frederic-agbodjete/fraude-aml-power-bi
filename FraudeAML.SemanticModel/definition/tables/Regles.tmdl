@@ -1,0 +1,47 @@
+table Regles
+	lineageTag: 6284e353-0f28-5f5e-91df-9f5b0cdaf7fe
+
+	column id_regle
+		dataType: string
+		isKey
+		lineageTag: 50ed867c-e47b-51d3-8cd7-cb271806664b
+		summarizeBy: none
+		sourceColumn: id_regle
+
+		annotation SummarizationSetBy = User
+
+	column scenario
+		dataType: string
+		lineageTag: 9f6f6a36-904e-5a0a-8c75-243c52bcb9f2
+		summarizeBy: none
+		sourceColumn: scenario
+
+		annotation SummarizationSetBy = User
+
+	column definition
+		dataType: string
+		lineageTag: 69872f17-1656-5d2f-8f76-0d2d55752b2f
+		summarizeBy: none
+		sourceColumn: definition
+
+		annotation SummarizationSetBy = User
+
+	column points
+		dataType: int64
+		formatString: 0
+		lineageTag: 89ca3011-cdd6-5aaf-9280-19619671f486
+		summarizeBy: none
+		sourceColumn: points
+
+		annotation SummarizationSetBy = User
+
+	partition Regles = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DossierDonnees & "regles.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Types = Table.TransformColumnTypes(Entetes, {{"id_regle", type text}, {"scenario", type text}, {"definition", type text}, {"points", Int64.Type}}, "en-US")
+			in
+			    Types
+

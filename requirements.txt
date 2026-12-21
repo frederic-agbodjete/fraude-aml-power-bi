@@ -1,0 +1,4 @@
+pandas>=2.2
+numpy>=2.1
+# facultatif, pour valider les fichiers du rapport contre les schémas Microsoft
+jsonschema>=4.18

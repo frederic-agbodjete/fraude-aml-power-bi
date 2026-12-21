@@ -1,0 +1,8 @@
+# Base Kaggle et exports : non redistribués (licence non précisée)
+donnees/
+
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+__pycache__/
+linkedin/

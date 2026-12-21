@@ -1,0 +1,40 @@
+table Declenchements
+	lineageTag: 4cb3bac4-2da3-51ce-8822-e6c92d608977
+
+	column id_transaction
+		dataType: string
+		isHidden
+		lineageTag: cb28c06f-56bd-5705-9dbc-02ad7d355a45
+		summarizeBy: none
+		sourceColumn: id_transaction
+
+		annotation SummarizationSetBy = User
+
+	column id_regle
+		dataType: string
+		isHidden
+		lineageTag: f7f831cd-5290-53f6-9027-3d20cccaa792
+		summarizeBy: none
+		sourceColumn: id_regle
+
+		annotation SummarizationSetBy = User
+
+	column est_fraude
+		dataType: int64
+		formatString: 0
+		lineageTag: 956b5e5e-5f86-52ef-a325-7216579ddf38
+		summarizeBy: none
+		sourceColumn: est_fraude
+
+		annotation SummarizationSetBy = User
+
+	partition Declenchements = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DossierDonnees & "declenchements.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Types = Table.TransformColumnTypes(Entetes, {{"id_transaction", type text}, {"id_regle", type text}, {"est_fraude", Int64.Type}}, "en-US")
+			in
+			    Types
+

@@ -1,0 +1,248 @@
+table _Mesures
+	lineageTag: 9bd123d1-5605-5e9b-831a-f78a0d1d4557
+
+	measure 'Transactions totales' = COUNTROWS(Transactions)
+		formatString: #,0
+		displayFolder: 1. Fraude
+		lineageTag: 3b6851da-a964-5853-992d-f3478027d95c
+
+	measure Fraudes = SUM(Transactions[est_fraude])
+		formatString: #,0
+		displayFolder: 1. Fraude
+		lineageTag: 08ee865d-e1ac-58b2-b106-e7841ccab02a
+
+	measure 'Taux de fraude' = DIVIDE([Fraudes], [Transactions totales])
+		formatString: 0.00 %
+		displayFolder: 1. Fraude
+		lineageTag: 02980c72-c50a-5341-96c0-ce4689ef40f8
+
+	measure 'Montant total' = SUM(Transactions[montant])
+		formatString: #,0 ₹
+		displayFolder: 1. Fraude
+		lineageTag: c76571e4-ea5a-5de8-9503-a8283752c559
+
+	measure 'Montant fraudé' = CALCULATE([Montant total], KEEPFILTERS(Transactions[est_fraude] = 1))
+		formatString: #,0 ₹
+		displayFolder: 1. Fraude
+		lineageTag: fcff11e8-271d-5ea5-9e37-8ea3fcb4afab
+
+	measure 'Montant moyen' = AVERAGE(Transactions[montant])
+		formatString: #,0 ₹
+		displayFolder: 1. Fraude
+		lineageTag: 4d381e1f-56df-55e1-902f-eec063ec2741
+
+	measure 'Solde moyen' = AVERAGE(Transactions[solde])
+		formatString: #,0 ₹
+		displayFolder: 1. Fraude
+		lineageTag: 7c9e986d-e5b6-5bca-b86b-bc3390bf94cf
+
+	measure 'Montant top 10 États' = IF(RANKX(ALLSELECTED(Etats[etat]), [Montant total]) <= 10, [Montant total])
+		formatString: #,0 ₹
+		displayFolder: 1. Fraude
+		lineageTag: 46fc702d-a746-5ab2-891e-2517ead9b1bf
+
+	measure 'Alertes totales' = SUM(Transactions[est_signalee])
+		formatString: #,0
+		displayFolder: 2. Alertes et LCB-FT
+		lineageTag: 36c06001-ccb8-55d3-966d-c8e22b169d44
+
+	measure 'Alertes risque élevé' = CALCULATE([Alertes totales], KEEPFILTERS(Transactions[niveau_risque] = "Élevé"))
+		formatString: #,0
+		displayFolder: 2. Alertes et LCB-FT
+		lineageTag: cb13860e-8035-5336-8e3e-d120447e41c6
+
+	measure 'Alertes risque moyen' = CALCULATE([Alertes totales], KEEPFILTERS(Transactions[niveau_risque] = "Moyen"))
+		formatString: #,0
+		displayFolder: 2. Alertes et LCB-FT
+		lineageTag: e6620bad-213b-5306-8578-66c9dfaf1497
+
+	measure 'Alertes risque faible' = CALCULATE([Alertes totales], KEEPFILTERS(Transactions[niveau_risque] = "Faible"))
+		formatString: #,0
+		displayFolder: 2. Alertes et LCB-FT
+		lineageTag: 3a594c83-45ec-55e6-a52a-019b66798111
+
+	measure 'Montant signalé (M ₹)' = DIVIDE(CALCULATE([Montant total], KEEPFILTERS(Transactions[est_signalee] = 1)), 1000000)
+		formatString: #,0.0
+		displayFolder: 2. Alertes et LCB-FT
+		lineageTag: f0da1393-d9bf-56ba-af37-54d56df82e07
+
+	measure 'Fraudes signalées' = CALCULATE([Fraudes], KEEPFILTERS(Transactions[est_signalee] = 1))
+		formatString: #,0
+		displayFolder: 2. Alertes et LCB-FT
+		lineageTag: 1143c311-d407-51b6-89d9-d2d050ea65c5
+
+	measure 'Taux de fraude des alertes' = DIVIDE([Fraudes signalées], [Alertes totales])
+		formatString: 0.00 %
+		displayFolder: 2. Alertes et LCB-FT
+		lineageTag: 3a93173f-925b-554f-85f5-5902259dab2c
+
+	measure 'Taux de faux positifs' = DIVIDE([Alertes totales] - [Fraudes signalées], [Alertes totales])
+		formatString: 0.0 %
+		displayFolder: 2. Alertes et LCB-FT
+		lineageTag: 1eb59bf7-2052-5bcf-9399-2ed681ba2c5e
+
+	measure 'Part de fraude couverte' = DIVIDE([Fraudes signalées], [Fraudes])
+		formatString: 0.0 %
+		displayFolder: 2. Alertes et LCB-FT
+		lineageTag: 861978e6-1de2-532f-a8dc-9492a0d7fd55
+
+	measure 'Taux d''alerte' = DIVIDE([Alertes totales], [Transactions totales])
+		formatString: 0.00 %
+		displayFolder: 2. Alertes et LCB-FT
+		lineageTag: b9349087-46a0-528b-b308-61c633c41e1a
+
+	measure 'Déclenchements' = COUNTROWS(Declenchements)
+		formatString: #,0
+		displayFolder: 3. Règles
+		lineageTag: 46c6cd38-c66f-5fb2-807a-f2ae509e1a4c
+
+	measure 'Fraudes par règle' = SUM(Declenchements[est_fraude])
+		formatString: #,0
+		displayFolder: 3. Règles
+		lineageTag: 4ac92086-b895-5580-860e-3c03f95315a1
+
+	measure '% fraude de la règle' = DIVIDE([Fraudes par règle], [Déclenchements])
+		formatString: 0.00 %
+		displayFolder: 3. Règles
+		lineageTag: 790f6533-d2bf-56c9-afcb-4385d6bf8f36
+
+	measure 'Faux positifs de la règle' = DIVIDE([Déclenchements] - [Fraudes par règle], [Déclenchements])
+		formatString: 0.0 %
+		displayFolder: 3. Règles
+		lineageTag: 3aca3c03-a3c7-549e-ad8f-ac1a44f2a8ae
+
+	measure Clients = DISTINCTCOUNT(Transactions[id_client])
+		formatString: #,0
+		displayFolder: 4. Clients
+		lineageTag: c204b392-da6d-5c85-8aad-eec8d4cad733
+
+	measure 'Clients signalés' = CALCULATE([Clients], KEEPFILTERS(Transactions[est_signalee] = 1))
+		formatString: #,0
+		displayFolder: 4. Clients
+		lineageTag: add96dcd-4e21-5500-a697-63663701e398
+
+	measure 'Clients à haut risque' = CALCULATE([Clients], KEEPFILTERS(Transactions[niveau_risque] = "Élevé"))
+		formatString: #,0
+		displayFolder: 4. Clients
+		lineageTag: cf69c93a-2c84-507d-8bb7-0c24cab2419d
+
+	measure 'Âge moyen' = AVERAGE(Transactions[age])
+		formatString: 0.0
+		displayFolder: 4. Clients
+		lineageTag: da19e02b-fd5b-58c9-b494-82478e5ca8d3
+
+	measure Latitude = AVERAGE(Etats[latitude])
+		formatString: 0.0
+		displayFolder: 4. Clients
+		lineageTag: 6bc7ac1e-aaee-5560-b1b6-e3928c6ca2c3
+
+	measure Longitude = AVERAGE(Etats[longitude])
+		formatString: 0.0
+		displayFolder: 4. Clients
+		lineageTag: 75b0f0d4-9cd3-500b-ab08-fda31d79ae15
+
+	measure 'Transactions par jour' = IF(MAX(Calendrier[Date]) < DATE(2025, 1, 31), [Transactions totales])
+		formatString: #,0
+		displayFolder: 4. Clients
+		lineageTag: fb048633-89e8-5d89-87b8-03a90fa9f09d
+
+	measure 'Alertes par jour' = IF(MAX(Calendrier[Date]) < DATE(2025, 1, 31), [Alertes totales])
+		formatString: #,0
+		displayFolder: 4. Clients
+		lineageTag: e8273313-ea5e-5b7b-bf3c-e4ffecd5be76
+
+	measure 'Note période' = "janvier 2025"
+		displayFolder: 5. Textes et couleurs
+		lineageTag: e1d64c80-b375-5049-b7e4-b46af37b3cc2
+
+	measure 'Note fraudes' = FORMAT(DIVIDE([Montant fraudé], 1000000), "#,0", "fr-FR") & " M ₹ en jeu"
+		displayFolder: 5. Textes et couleurs
+		lineageTag: daa94271-45b2-5438-a320-a90f54c065de
+
+	measure 'Note taux' = "fraudes / transactions"
+		displayFolder: 5. Textes et couleurs
+		lineageTag: a82f633c-7025-5cb9-9c0f-d1e2c3e4718a
+
+	measure 'Note solde' = "au moment de l'opération"
+		displayFolder: 5. Textes et couleurs
+		lineageTag: df2a53a2-8f1b-5bc4-9f2d-e66ed320c9d3
+
+	measure 'Note alertes' = FORMAT([Taux d'alerte], "0.00 %", "fr-FR") & " des transactions"
+		displayFolder: 5. Textes et couleurs
+		lineageTag: cae453ea-d482-5cc8-a120-bcae501877a5
+
+	measure 'Note élevé' = FORMAT(DIVIDE([Alertes risque élevé], [Alertes totales]), "0.0 %", "fr-FR") & " des alertes"
+		displayFolder: 5. Textes et couleurs
+		lineageTag: a3a86e6d-f081-5ca4-8fba-196e1c64d9ab
+
+	measure 'Note montant signalé' = "millions de roupies"
+		displayFolder: 5. Textes et couleurs
+		lineageTag: aa7e6610-a3ba-5d89-993a-ceb1bde3f5eb
+
+	measure 'Note faux positifs' = "alertes sans fraude"
+		displayFolder: 5. Textes et couleurs
+		lineageTag: aee1579b-2e72-51e1-b1b1-e6b79f9846c5
+
+	measure 'Note clients' = "une transaction chacun"
+		displayFolder: 5. Textes et couleurs
+		lineageTag: 2bc9c52c-2c28-5444-9a36-68dd043b8aee
+
+	measure 'Note signalés' = FORMAT(DIVIDE([Clients signalés], [Clients]), "0.0 %", "fr-FR") & " des clients"
+		displayFolder: 5. Textes et couleurs
+		lineageTag: d2f104a0-e6c3-53b5-bf7d-bfb25705de36
+
+	measure 'Note haut risque' = "score de 70 ou plus"
+		displayFolder: 5. Textes et couleurs
+		lineageTag: 52db8382-681c-57fa-a0b0-803400c65334
+
+	measure 'Note couverture' = "des fraudes sont signalées"
+		displayFolder: 5. Textes et couleurs
+		lineageTag: b160a4eb-1ebd-5963-b757-cdccd6bb4c2d
+
+	measure 'Note âge' = "de " & MIN(Transactions[age]) & " à " & MAX(Transactions[age]) & " ans"
+		displayFolder: 5. Textes et couleurs
+		lineageTag: d1ca50c0-c82b-5a26-9327-8aff107234ec
+
+	measure 'Note montant moyen' = "par transaction"
+		displayFolder: 5. Textes et couleurs
+		lineageTag: c927e889-6d45-5959-94c6-03a041857b68
+
+	measure Constat = "Fraude parmi les alertes : " & FORMAT([Taux de fraude des alertes], "0.00 %", "fr-FR") & ", contre " & FORMAT([Taux de fraude], "0.00 %", "fr-FR") & " sur l'ensemble des transactions."
+		displayFolder: 5. Textes et couleurs
+		lineageTag: cfbdb7ba-bb7c-5be3-a218-c0fdd1708c7b
+
+	measure 'Couleur taux de fraude' =
+			VAR t = [Taux de fraude]
+			RETURN
+			    SWITCH(TRUE(), t >= 0.053, "#B91C1C", t >= 0.05, "#EF4444", "#FCA5A5")
+		displayFolder: 5. Textes et couleurs
+		lineageTag: 29405916-5f8c-5139-9210-dfcac714e103
+
+	measure 'Couleur taux d''alerte' =
+			VAR t = [Taux d'alerte]
+			RETURN
+			    SWITCH(TRUE(), t >= 0.032, "#B45309", t >= 0.029, "#F59E0B", "#5EEAD4")
+		displayFolder: 5. Textes et couleurs
+		lineageTag: 8d1ed729-2e62-52a8-90af-ae3df8b4df94
+
+	measure 'Couleur score' =
+			VAR s = MAX(Transactions[score])
+			RETURN
+			    SWITCH(TRUE(), s >= 70, "#DC2626", s >= 50, "#D97706", "#475569")
+		displayFolder: 5. Textes et couleurs
+		lineageTag: 665609d4-c923-58b4-b730-dd7a60fd3911
+
+	column Info
+		dataType: string
+		isHidden
+		lineageTag: fe079850-971e-51f5-baed-43b1918ef386
+		summarizeBy: none
+		sourceColumn: [Info]
+
+		annotation SummarizationSetBy = User
+
+	partition _Mesures = calculated
+		mode: import
+		source =
+			ROW("Info", "Table des mesures")
+
